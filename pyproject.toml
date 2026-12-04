@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "banditprice"
+version = "1.0.0"
+description = "Dynamic pricing with multi-armed and contextual bandits: Thompson sampling, Bayesian logistic regression, drift handling"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.50"]
+dev = ["pytest"]
+
+[project.scripts]
+banditprice = "banditprice.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
